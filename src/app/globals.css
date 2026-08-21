@@ -1,5 +1,4 @@
-/* ── Custom Font Import ────────────────────────────────────────────────────── */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
+/* ── Fonts are loaded via next/font in layout.tsx (self-hosted, no CLS) ───── */
 
 @import "tailwindcss";
 @source "../components";
@@ -63,7 +62,7 @@ html {
 }
 
 body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: hidden;
@@ -452,6 +451,10 @@ pre,
   animation: blink 1s step-end infinite;
 }
 
+.animate-cursor-blink {
+  animation: blink 0.9s step-end infinite;
+}
+
 /* ── Magnetic Button Effect ────────────────────────────────────────────────── */
 .magnetic {
   transition: transform 0.3s var(--ease-out-expo);
@@ -466,4 +469,62 @@ pre,
     var(--accent-cyan),
     transparent
   );
+}
+
+/* ── Screen Reader Only ────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Print Styles ──────────────────────────────────────────────────────────── */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .dot-grid,
+  .noise-overlay,
+  .gradient-orb,
+  .gradient-orb-1,
+  .gradient-orb-2,
+  .gradient-orb-3 {
+    display: none !important;
+  }
+
+  nav,
+  footer {
+    display: none !important;
+  }
+
+  main {
+    min-height: auto !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: underline;
+  }
+
+  .glass-card {
+    background: transparent !important;
+    border-color: #e5e7eb !important;
+    backdrop-filter: none !important;
+  }
+
+  .gradient-text {
+    background: none !important;
+    -webkit-text-fill-color: #4b5563 !important;
+    color: #4b5563 !important;
+  }
 }

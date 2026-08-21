@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
+import Link from "next/link";
 import { navLinks, siteConfig } from "@/lib/data";
 
 export default function Navbar() {
@@ -151,6 +152,19 @@ export default function Navbar() {
                 <span className="relative z-10">{link.label}</span>
               </motion.button>
             ))}
+
+            {/* Resume Link */}
+            <Link
+              href="/resume"
+              className="relative px-4 py-2 text-sm font-medium flex items-center gap-1.5 transition-colors"
+              style={{
+                color: "var(--text-secondary)",
+                borderRadius: "var(--radius-full)",
+              }}
+            >
+              <FileText size={14} />
+              <span>Resume</span>
+            </Link>
           </div>
 
           {/* CTA + Mobile Toggle */}
@@ -225,6 +239,26 @@ export default function Navbar() {
                   {link.label}
                 </motion.button>
               ))}
+
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: navLinks.length * 0.08 }}
+              >
+                <Link
+                  href="/resume"
+                  onClick={() => setIsMobileOpen(false)}
+                  className="flex items-center gap-2 text-left py-4 text-xl font-semibold"
+                  style={{
+                    color: "var(--text-primary)",
+                    borderBottom: "1px solid var(--border-subtle)",
+                    fontFamily: "Space Grotesk, sans-serif",
+                  }}
+                >
+                  <FileText size={20} />
+                  Resume
+                </Link>
+              </motion.div>
 
               <motion.a
                 initial={{ opacity: 0, y: 20 }}

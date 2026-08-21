@@ -6,16 +6,19 @@ export const siteConfig = {
   headline: "I build full-stack products & AI agents that ship.",
   subheadline:
     "Full-stack developer specializing in React, Next.js, Node.js, and AI/LangGraph integrations. I turn complex problems into clean, scalable software.",
+  resumeSummary:
+    "Final-year B.Tech (CSE) student graduating Aug 2026, with hands-on internship experience building production-grade full-stack and AI agent systems. Specializes in the MERN stack, Next.js, FastAPI, and LangGraph multi-agent pipelines. Proven ability to ship end-to-end features — from database design to pixel-perfect frontends — in fast-paced startup environments.",
   email: "sahanimohit5ed@gmail.com",
   phone: "+91 9369477629",
   location: "Lucknow, Uttar Pradesh",
-  resumeUrl: "#",
+  portfolioUrl: "https://sagolsa78.vercel.app",
+  resumeUrl: "/resume",
 };
 
 export const socialLinks = {
-  github: "https://github.com/mohitsahanii",
-  linkedin: "https://linkedin.com/in/mohitsahanii",
-  twitter: "https://x.com/mohitsahanii",
+  github: "https://github.com/sagolsa78",
+  linkedin: "https://www.linkedin.com/in/sahani78/",
+  twitter: "https://x.com/Sagolsa78",
 };
 
 export const aboutData = {
@@ -155,7 +158,7 @@ export const projects: Project[] = [
       "Supabase",
       "Fabric.js",
     ],
-    github: "https://github.com/mohitsahanii/plug-and-play-agents",
+    github: "https://github.com/sagolsa78/plug-and-play-agents",
     highlights: [
       "30 posts generated per batch from a single URL",
       "Multi-agent LangGraph pipeline with autonomous decision-making",
@@ -171,7 +174,7 @@ export const projects: Project[] = [
     longDescription:
       "A production-grade digital wallet application with complete money transfer capabilities, transaction history, and bank-level security. Features 8+ REST API endpoints with JWT/OAuth 2.0 authentication and extensive Postman test coverage.",
     tech: ["React", "Node.js", "Express", "MongoDB"],
-    github: "https://github.com/mohitsahanii/payme",
+    github: "https://github.com/sagolsa78/payme",
     highlights: [
       "8+ RESTful API endpoints",
       "JWT & OAuth 2.0 security implementation",
@@ -187,7 +190,7 @@ export const projects: Project[] = [
     longDescription:
       "A feature-rich event discovery platform that helps users find events based on location, budget, and interests. Built with 20+ reusable components, role-based access control, and smooth animations for an engaging user experience.",
     tech: ["React", "Tailwind CSS", "Framer Motion"],
-    github: "https://github.com/mohitsahanii/funplanner",
+    github: "https://github.com/sagolsa78/funplanner",
     highlights: [
       "20+ reusable UI components",
       "Role-based access control (RBAC)",
@@ -249,7 +252,11 @@ export const education = {
   degree: "B.Tech in Computer Science & Engineering",
   university: "Dr. Shakuntala Misra National Rehabilitation University",
   period: "Sep 2022 – Aug 2026",
-  secondary: "Senior Secondary — PCM + Computer Science",
+  cgpa: "7.1 / 10", // TODO: update with your actual CGPA
+  secondary: "Senior Secondary (XII) — PCM + Computer Science",
+  secondaryBoard: "CBSE", // TODO: update if different (CBSE, ISC, etc.)
+  secondaryPeriod: "2020 – 2022",
+  secondaryScore: "78%", // TODO: update with your actual score/percentage
 };
 
 export const achievements = [
@@ -257,14 +264,32 @@ export const achievements = [
     title: "Hackathon Runner-Up",
     event: "Ingenuity 2024",
     description:
-      "Built a magnetometer-based indoor navigation system that placed 2nd out of all participating teams.",
+      "2nd place out of all participating teams. Built a magnetometer-based indoor navigation system that provides GPS-free positioning inside buildings using sensor fusion and a custom calibration algorithm.",
   },
   {
     title: "Open Source Contributor",
     event: "GSSoC 2024",
     description:
-      "Active contributor to GirlScript Summer of Code, contributing to multiple open-source projects.",
+      "Contributed to GirlScript Summer of Code 2024 — submitted multiple accepted PRs across open-source repositories, including bug fixes, feature additions, and documentation improvements.",
   },
+];
+
+export interface Certification {
+  title: string;
+  issuer: string;
+  date: string;
+  url?: string;
+}
+
+// TODO: Add your actual certifications below
+export const certifications: Certification[] = [
+  // Example:
+  // {
+  //   title: "AWS Certified Developer – Associate",
+  //   issuer: "Amazon Web Services",
+  //   date: "Jan 2025",
+  //   url: "https://...",
+  // },
 ];
 
 export const navLinks = [
